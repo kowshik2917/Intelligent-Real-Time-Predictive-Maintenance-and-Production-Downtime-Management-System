@@ -135,7 +135,7 @@ Typical focused test command:
 |---|---|
 | GitHub Repository | [GitHub Repository](https://github.com/kowshik2917/Intelligent-Real-Time-Predictive-Maintenance-and-Production-Downtime-Management-System) |
 | Problem Statement | [Problem Statement](Project_Documentation/Problem_Statement/Problem_Statement.md) |
-| Project Implementation Documentation | [Project Implementation Documentation](https://docs.google.com/document/d/1cWQLa1sVdxy7I_zTOKY66yTUgPFR4jxY/edit?usp=drive_link&ouid=108833464814640086140&rtpof=true&sd=true) |
+| Project Implementation Documentation | [Project Implementation Documentation](https://drive.google.com/drive/folders/1yp6AKfCsG62-Q782x_fTLU_tSGe6Szyj?usp=drive_link) |
 | Demo Video Folder | [Predictive Maintenance System - Demo Video Folder](https://drive.google.com/drive/folders/1IO6rhC83sYjH8MpVQ22CAAbzkDOSXrf1?usp=drive_link) |
 
 The final demo video will be placed in the Drive folder when it is uploaded.
