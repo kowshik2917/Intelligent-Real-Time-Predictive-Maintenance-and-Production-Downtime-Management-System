@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alert_Type__c</fullName>
+    <description>Classification of the condition that raised the alert.</description>
+    <label>Alert Type</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>High Temperature</fullName>
+                <default>false</default>
+                <label>High Temperature</label>
+            </value>
+            <value>
+                <fullName>Excessive Vibration</fullName>
+                <default>false</default>
+                <label>Excessive Vibration</label>
+            </value>
+            <value>
+                <fullName>Low Pressure</fullName>
+                <default>false</default>
+                <label>Low Pressure</label>
+            </value>
+            <value>
+                <fullName>High Pressure</fullName>
+                <default>false</default>
+                <label>High Pressure</label>
+            </value>
+            <value>
+                <fullName>Abnormal Speed</fullName>
+                <default>false</default>
+                <label>Abnormal Speed</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

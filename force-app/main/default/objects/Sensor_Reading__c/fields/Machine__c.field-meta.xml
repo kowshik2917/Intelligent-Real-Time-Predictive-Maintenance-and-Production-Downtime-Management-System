@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Machine__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Machine that produced this sensor reading.</description>
+    <label>Machine</label>
+    <referenceTo>Machine__c</referenceTo>
+    <relationshipLabel>Sensor Readings</relationshipLabel>
+    <relationshipName>Sensor_Readings</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minimum_Threshold_Cannot_Exceed_Maximum</fullName>
+    <active>true</active>
+    <errorConditionFormula>Minimum_Threshold__c &gt; Maximum_Threshold__c</errorConditionFormula>
+    <errorDisplayField>Minimum_Threshold__c</errorDisplayField>
+    <errorMessage>Minimum threshold cannot be greater than maximum threshold.</errorMessage>
+</ValidationRule>

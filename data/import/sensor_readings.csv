@@ -1,0 +1,6 @@
+Data_Source__c,Machine__c,Maximum_Threshold__c,Minimum_Threshold__c,Reading_ID__c,Reading_Timestamp__c,Sensor_Type__c,Sensor_Value__c,Unit__c
+IoT Device,a06jV000003hCtpQAE,85.00,15.00,SRD-001,2026-12-16T10:30:00.000Z,Temperature,92.40,Celsius
+IoT Device,a06jV000003hCtqQAE,150.00,0.00,SRD-002,2026-12-16T10:35:00.000Z,Speed,118.50,RPM
+API,a06jV000003hCtrQAE,8.00,0.50,SRD-003,2026-12-16T10:40:00.000Z,Vibration,6.25,mm/s
+IoT Device,a06jV000003hCtsQAE,80.00,20.00,SRD-004,2026-12-16T10:45:00.000Z,Humidity,54.70,Percentage
+Manual Entry,a06jV000003hCttQAE,2500.00,1000.00,SRD-005,2026-12-16T10:50:00.000Z,Pressure,2250.00,PSI

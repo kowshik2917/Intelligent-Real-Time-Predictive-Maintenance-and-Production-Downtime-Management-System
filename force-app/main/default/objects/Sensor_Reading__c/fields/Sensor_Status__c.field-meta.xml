@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sensor_Status__c</fullName>
+    <description>Indicates whether this measurement is within the configured thresholds.</description>
+    <formula>IF(OR(ISBLANK(Minimum_Threshold__c), ISBLANK(Maximum_Threshold__c)), "Threshold Not Set", IF(OR(Sensor_Value__c &lt; Minimum_Threshold__c, Sensor_Value__c &gt; Maximum_Threshold__c), "Abnormal", "Normal"))</formula>
+    <label>Sensor Status</label>
+    <type>Text</type>
+</CustomField>

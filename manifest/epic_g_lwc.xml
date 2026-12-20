@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>PredictiveMaintenanceConsoleController</members>
+        <members>PMConsoleControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>predictiveMaintenanceConsole</members>
+        <members>predictiveMaintenanceDashboard</members>
+        <members>machineMonitoring</members>
+        <members>maintenanceAlertManagement</members>
+        <members>workOrderManagement</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>68.0</version>
+</Package>

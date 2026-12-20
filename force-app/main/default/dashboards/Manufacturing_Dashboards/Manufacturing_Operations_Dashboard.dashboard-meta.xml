@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Dashboard xmlns="http://soap.sforce.com/2006/04/metadata">
+  <backgroundEndColor>#F3ECFF</backgroundEndColor>
+  <backgroundStartColor>#FFFFFF</backgroundStartColor>
+  <backgroundFadeDirection>Diagonal</backgroundFadeDirection>
+  <chartTheme>light</chartTheme>
+  <dashboardType>LoggedInUser</dashboardType>
+  <description>Manufacturing operations dashboard. Components run in the Salesforce access context of each viewer.</description>
+  <dashboardGridLayout>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>0</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Machine Status</header>
+        <report>Manufacturing_Reports/Machine_Status</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>0</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>6</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Maintenance Alert Severity and Status</header>
+        <report>Manufacturing_Reports/Maintenance_Alert_Severity_and_Status</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>0</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>0</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Maintenance Request Status and Aging</header>
+        <report>Manufacturing_Reports/Maintenance_Request_Status_and_Aging</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>3</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>6</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Work Order Status and Scheduling</header>
+        <report>Manufacturing_Reports/Work_Order_Status_and_Scheduling</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>3</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>0</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Downtime Duration and Production Loss</header>
+        <report>Manufacturing_Reports/Downtime_Duration_and_Production_Loss</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>6</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>6</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Preventive Maintenance Plans Due</header>
+        <report>Manufacturing_Reports/Preventive_Maintenance_Plans_Due</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>6</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <dashboardGridComponents>
+      <colSpan>6</colSpan>
+      <columnIndex>0</columnIndex>
+      <dashboardComponent>
+        <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+        <componentType>Table</componentType>
+        <header>Technician Workload</header>
+        <report>Manufacturing_Reports/Technician_Workload</report>
+        <indicatorLowColor>#E6D9FF</indicatorLowColor>
+        <indicatorMiddleColor>#FFD9C7</indicatorMiddleColor>
+        <indicatorHighColor>#F58A7F</indicatorHighColor>
+      </dashboardComponent>
+      <rowIndex>9</rowIndex>
+      <rowSpan>3</rowSpan>
+    </dashboardGridComponents>
+    <numberOfColumns>12</numberOfColumns>
+    <rowHeight>200</rowHeight>
+  </dashboardGridLayout>
+  <folderName>Manufacturing_Dashboards</folderName>
+  <isGridLayout>true</isGridLayout>
+  <title>Manufacturing Operations Dashboard</title>
+  <textColor>#38245B</textColor>
+  <titleColor>#5A32A3</titleColor>
+  <titleSize>18</titleSize>
+</Dashboard>

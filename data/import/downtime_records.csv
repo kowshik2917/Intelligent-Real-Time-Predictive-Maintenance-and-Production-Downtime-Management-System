@@ -1,0 +1,6 @@
+Affected_Units__c,Description__c,Downtime_ID__c,Downtime_Reason__c,Downtime_Type__c,End_Time__c,Production_Loss__c,Start_Time__c,Status__c,Work_Order__c
+185,"CNC spindle overheated during a production run, requiring cooling system inspection and spindle checks.",DT-IMP-001,Overheating,Unplanned,2026-12-01T10:45:00.000Z,18400.00,2026-12-01T08:20:00.000Z,Completed,a0BjV000009Ii5RUAS
+92,Scheduled conveyor drive roller service and belt alignment stopped carton movement for the planned maintenance window.,DT-IMP-002,Preventive Maintenance,Planned,2026-12-02T07:30:00.000Z,3200.00,2026-12-02T06:00:00.000Z,Completed,a0BjV000009Ii5SUAS
+240,Robotic welding arm stopped after an axis drive fault; technicians are diagnosing the actuator and safety interlocks.,DT-IMP-003,Machine Breakdown,Unplanned,,27600.00,2026-12-15T12:25:00.000Z,Ongoing,a0BjV000009Ii5TUAS
+68,Optical inspection station was paused after an electrical supply fault affected the camera and calibration controls.,DT-IMP-004,Electrical Failure,Unplanned,2026-12-04T11:20:00.000Z,5100.00,2026-12-04T09:00:00.000Z,Completed,a0BjV000009Ii5UUAS
+130,Planned hydraulic press lubrication and pressure inspection were completed before the press returned to production.,DT-IMP-005,Preventive Maintenance,Planned,2026-12-05T09:15:00.000Z,7600.00,2026-12-05T07:00:00.000Z,Completed,a0BjV000009Ii5VUAS

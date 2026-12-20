@@ -1,0 +1,25 @@
+<template>
+    <section class="section-shell">
+        <div class="section-heading"><div><span class="section-kicker">ASSET INTELLIGENCE</span><h2>Machine monitoring</h2><p>Live status, the latest sensor sample, and upcoming maintenance.</p></div><button class="soft-refresh" onclick={handleRefresh} disabled={loading}><lightning-icon icon-name="utility:refresh" size="x-small" alternative-text=""></lightning-icon> Refresh machines</button></div>
+        <template if:true={loading}><lightning-spinner alternative-text="Loading machines" size="medium"></lightning-spinner></template>
+        <template if:true={errorMessage}><div class="error-state" role="alert"><lightning-icon icon-name="utility:error" size="small" alternative-text="Error"></lightning-icon><span>{errorMessage}</span></div></template>
+        <template if:true={hasRows}>
+            <div class="machine-grid">
+                <template for:each={rows} for:item="machine">
+                    <article class="machine-card" key={machine.id}>
+                        <div class="machine-card-head"><span class="machine-glyph"><lightning-icon icon-name="standard:asset_object" size="small" alternative-text="Machine"></lightning-icon></span><span class={machine.statusClass}>{machine.status}</span></div>
+                        <div class="machine-identity"><a href={machine.recordUrl} target="_blank">{machine.name}</a><span>{machine.machineCode} · {machine.machineType}</span></div>
+                        <div class="machine-facts"><div><span>PRODUCTION LINE</span><strong>{machine.productionLineName}</strong></div><div><span>OPERATING HOURS</span><strong><lightning-formatted-number value={machine.operatingHours} maximum-fraction-digits="2"></lightning-formatted-number><small> hrs</small></strong></div></div>
+                        <div class="sensor-panel">
+                            <div class="sensor-heading"><span class="sensor-wave"><lightning-icon icon-name="utility:connected_apps" size="x-small" alternative-text="Sensor"></lightning-icon></span><span>Latest sensor reading</span><span class={machine.sensorClass}>{machine.latestSensorStatus}</span></div>
+                            <template if:true={machine.hasLatestReading}><div class="sensor-reading"><strong><lightning-formatted-number value={machine.latestSensorValue} maximum-fraction-digits="2"></lightning-formatted-number></strong><span>{machine.latestSensorUnit} · {machine.latestSensorType}</span></div><lightning-formatted-date-time value={machine.latestReadingAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></template>
+                            <template if:false={machine.hasLatestReading}><div class="sensor-empty">No sensor reading is available.</div></template>
+                        </div>
+                        <div class="maintenance-dates"><div><span>LAST MAINTENANCE</span><strong><template if:true={machine.lastMaintenanceDate}><lightning-formatted-date-time value={machine.lastMaintenanceDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time></template><template if:false={machine.lastMaintenanceDate}>Not recorded</template></strong></div><div><span>NEXT PLANNED</span><strong><template if:true={machine.nextMaintenanceDate}><lightning-formatted-date-time value={machine.nextMaintenanceDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time></template><template if:false={machine.nextMaintenanceDate}>No active plan</template></strong></div></div>
+                    </article>
+                </template>
+            </div>
+        </template>
+        <template if:false={hasRows}><template if:false={loading}><template if:false={errorMessage}><div class="empty-state"><span class="empty-orb"><lightning-icon icon-name="standard:asset_object" size="small" alternative-text=""></lightning-icon></span><strong>No Machines found</strong><span>Machine records you can access will appear here.</span></div></template></template></template>
+    </section>
+</template>

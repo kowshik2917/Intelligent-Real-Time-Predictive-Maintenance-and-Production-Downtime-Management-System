@@ -1,0 +1,8 @@
+Your planned shutdown request {!Downtime_Record__c.Name} has been rejected.
+
+Downtime type: {!Downtime_Record__c.Downtime_Type__c}
+Reason: {!Downtime_Record__c.Downtime_Reason__c}
+Start: {!Downtime_Record__c.Start_Time__c}
+Work Order: {!Downtime_Record__c.Work_Order__c}
+
+Please contact the Maintenance Manager for further information and review the Downtime Record in Salesforce.

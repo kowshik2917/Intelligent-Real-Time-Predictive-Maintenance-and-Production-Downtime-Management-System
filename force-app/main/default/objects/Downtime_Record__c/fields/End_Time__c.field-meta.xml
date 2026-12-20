@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Time__c</fullName>
+    <description>Date and time when machine downtime ends; leave blank while downtime is ongoing.</description>
+    <label>End Time</label>
+    <type>DateTime</type>
+</CustomField>

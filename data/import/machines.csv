@@ -1,0 +1,6 @@
+"Name","Machine_Code__c","Machine_Type__c","Production_Line__c","Manufacturer__c","Model_Number__c","Installation_Date__c","Operating_Hours__c","Last_Maintenance_Date__c","Status__c"
+"CNC Machining Center 01","MACH-001","CNC","a05jV0000044VXZQA2","Haas Automation","VF-2SS","2019-03-14","12840.50","2026-10-18","Operational"
+"Carton Conveyor 01","MACH-002","Conveyor","a05jV0000044VXaQAM","Dorner Manufacturing","2200 Series","2020-07-22","9635.25","2026-11-02","Operational"
+"Robotic Welding Arm 01","MACH-003","Robotic Arm","a05jV0000044VXbQAM","FANUC","Arc Mate 100iD","2021-01-11","7420.75","2026-12-01","Under Maintenance"
+"Optical Inspection Unit 01","MACH-004","Other","a05jV0000044VXcQAM","Cognex","In-Sight 2800","2022-05-09","5188.00","2026-09-25","Operational"
+"Hydraulic Surface Press 01","MACH-005","Hydraulic Press","a05jV0000044VXdQAM","Schuler","HPX 400","2018-11-30","15402.10","2026-08-14","Stopped"

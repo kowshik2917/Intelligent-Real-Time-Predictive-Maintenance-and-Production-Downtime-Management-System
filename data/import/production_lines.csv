@@ -1,0 +1,6 @@
+﻿"Name","Department__c","Line_Code__c","Location__c","Description__c","Installation_Date__c","Status__c"
+"Assembly Line 1","Assembly","PL-001","Building A, East Production Hall","Primary assembly line for industrial pump units and final mechanical fitting.","2018-04-16","Operational"
+"Packaging Line 1","Packaging","PL-002","Building A, Packaging Hall","Automated carton filling, labeling, and palletizing line for finished components.","2020-09-03","Operational"
+"Welding Cell 1","Welding","PL-003","Building B, Fabrication Bay 2","Robotic welding cell for structural frames and machine support assemblies.","2019-02-21","Under Maintenance"
+"Quality Inspection Line 1","Quality Inspection","PL-004","Building B, Metrology and Inspection Area","In-line dimensional inspection and functional testing for completed production batches.","2022-06-10","Operational"
+"Surface Processing Line 1","Processing","PL-005","Building C, Surface Treatment Zone","Surface cleaning and protective coating process for fabricated metal components.","2016-11-28","Inactive"

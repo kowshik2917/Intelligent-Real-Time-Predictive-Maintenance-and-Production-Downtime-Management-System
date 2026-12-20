@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Downtime_Duration_Hours__c</fullName>
+    <description>Calculated downtime in hours, using the current time when the downtime has not ended.</description>
+    <formula>IF(ISBLANK(Start_Time__c), 0, (IF(ISBLANK(End_Time__c), NOW(), End_Time__c) - Start_Time__c) * 24)</formula>
+    <label>Downtime Duration Hours</label>
+    <precision>18</precision>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

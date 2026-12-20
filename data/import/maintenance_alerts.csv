@@ -1,0 +1,6 @@
+Acknowledged_By__c,Acknowledged_Date__c,Alert_ID__c,Alert_Status__c,Alert_Type__c,Description__c,Detected_Date__c,Machine__c,Resolution_Notes__c,Sensor_Reading__c,Severity__c
+,,ALT-001,New,High Temperature,"CNC spindle temperature reached 92.40 Celsius, above the 85.00 Celsius alert limit; inspect the cooling circuit.",2026-12-16T10:32:00.000Z,a06jV000003hCtpQAE,,a07jV00000EakuZQAR,Critical
+,,ALT-002,New,Abnormal Speed,Conveyor speed fluctuations were observed during carton transfer; the linked reading records a point-in-time speed of 118.50 RPM.,2026-12-16T10:37:00.000Z,a06jV000003hCtqQAE,,a07jV00000EakuaQAB,Medium
+,,ALT-003,New,Excessive Vibration,Vibration trend on the robotic welding arm is being flagged for inspection despite the linked snapshot remaining within its configured threshold.,2026-12-16T10:42:00.000Z,a06jV000003hCtrQAE,,a07jV00000EakubQAB,High
+,,ALT-004,New,Other,Quality inspection station reported intermittent image-processing retries; review the inspection equipment and sensor context.,2026-12-16T10:47:00.000Z,a06jV000003hCtsQAE,,a07jV00000EakucQAB,Low
+,,ALT-005,New,High Pressure,"Hydraulic press pressure reached 2250.00 PSI, approaching the 2500.00 PSI upper threshold; check the pressure control system.",2026-12-16T10:52:00.000Z,a06jV000003hCttQAE,,a07jV00000EakudQAB,High

@@ -1,0 +1,15 @@
+{
+  "readings": [
+    {
+      "readingId": "EPIC-E2-API-TEST-001",
+      "machineCode": "MACH-001",
+      "sensorType": "Temperature",
+      "sensorValue": 85.5,
+      "unit": "Celsius",
+      "minimumThreshold": 20,
+      "maximumThreshold": 80,
+      "readingTimestamp": "2026-12-20T10:00:00.000Z",
+      "dataSource": "API"
+    }
+  ]
+}

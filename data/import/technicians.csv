@@ -1,0 +1,6 @@
+Active__c,Availability_Status__c,Certification__c,Email__c,Employment_Type__c,Experience_Years__c,Phone__c,Salesforce_User__c,Skills__c,Specialization__c,Technician_ID__c,Technician_Name__c
+TRUE,Available,Certified Industrial Maintenance Technician,arjun.menon@example.com,Full-Time,8,+91 98765 12001,,"CNC servicing, spindle alignment, thermal diagnostics",Mechanical,TECH-ID-001,Arjun Menon
+TRUE,Assigned,PLC and Industrial Electrical Safety Certification,priya.nair@example.com,Full-Time,6,+91 98765 12002,,"PLC troubleshooting, motor controls, electrical panel maintenance",Electrical,TECH-ID-002,Priya Nair
+TRUE,Available,Hydraulic Systems Service Certificate,rohan.patel@example.com,Contract,11,+91 98765 12003,,"Hydraulic pump repair, pressure testing, seal replacement",Hydraulic,TECH-ID-003,Rohan Patel
+TRUE,On Leave,Industrial Instrumentation and Calibration Certificate,kavya.iyer@example.com,Full-Time,5,+91 98765 12004,,"Sensor calibration, instrumentation checks, measurement systems",Instrumentation,TECH-ID-004,Kavya Iyer
+TRUE,Available,Industrial Automation and Robotics Certificate,sanjay.kulkarni@example.com,Part-Time,9,+91 98765 12005,,"Robot teach pendant operation, automation diagnostics, safety interlocks",General Maintenance,TECH-ID-005,Sanjay Kulkarni

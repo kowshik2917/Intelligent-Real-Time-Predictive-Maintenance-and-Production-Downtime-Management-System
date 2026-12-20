@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Require_Completion_Notes</name>
+        <label>Require Completion Notes</label>
+        <locationX>393</locationX>
+        <locationY>499</locationY>
+        <customErrorMessages>
+            <errorMessage>Enter Completion Notes before completing this Work Order.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_Completion_Notes</name>
+        <label>Check Completion Notes</label>
+        <locationX>176</locationX>
+        <locationY>176</locationY>
+        <defaultConnectorLabel>Notes provided</defaultConnectorLabel>
+        <rules>
+            <name>Notes_Missing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Completion_Notes__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Require_Completion_Notes</targetReference>
+            </connector>
+            <label>Completion notes are missing</label>
+        </rules>
+    </decisions>
+    <description>Blocks completion of a Work Order when Completion Notes is empty. A before-save decision checks the Long Text Area without using a formula.</description>
+    <environments>Default</environments>
+    <interviewLabel>Work Order Completion Notes Guard {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Work Order Completion Notes Guard</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>542</locationX>
+        <locationY>110</locationY>
+        <connector>
+            <targetReference>Check_Completion_Notes</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <object>Work_Order__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

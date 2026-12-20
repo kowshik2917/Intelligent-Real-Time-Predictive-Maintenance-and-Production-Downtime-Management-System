@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scheduled_End__c</fullName>
+    <description>Planned date and time for work to finish.</description>
+    <label>Scheduled End</label>
+    <type>DateTime</type>
+</CustomField>

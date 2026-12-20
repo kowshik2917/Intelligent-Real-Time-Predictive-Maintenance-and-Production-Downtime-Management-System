@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Production_Line__c</fullName>
+    <description>Optional production line where this machine is installed.</description>
+    <label>Production Line</label>
+    <referenceTo>Production_Line__c</referenceTo>
+    <relationshipLabel>Machines</relationshipLabel>
+    <relationshipName>Machines</relationshipName>
+    <type>Lookup</type>
+</CustomField>

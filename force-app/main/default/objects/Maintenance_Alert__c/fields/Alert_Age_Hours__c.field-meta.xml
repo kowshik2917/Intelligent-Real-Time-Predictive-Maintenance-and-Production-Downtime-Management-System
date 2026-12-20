@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alert_Age_Hours__c</fullName>
+    <description>Elapsed hours since the alert was detected, calculated dynamically.</description>
+    <formula>IF(ISBLANK(Detected_Date__c), 0, (NOW() - Detected_Date__c) * 24)</formula>
+    <label>Alert Age Hours</label>
+    <precision>18</precision>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

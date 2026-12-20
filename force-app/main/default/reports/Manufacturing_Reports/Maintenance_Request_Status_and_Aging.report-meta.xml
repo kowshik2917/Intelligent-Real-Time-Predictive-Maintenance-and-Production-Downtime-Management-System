@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+  <customDetailFormulas>
+    <calculatedFormula>NOW() - Maintenance_Request__c.Request_Date__c</calculatedFormula>
+    <dataType>Double</dataType>
+    <developerName>CDF1</developerName>
+    <label>Request Age (Days)</label>
+    <scale>1</scale>
+  </customDetailFormulas>
+  <columns>
+    <field>Maintenance_Request__c$Name</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Request_ID__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Priority__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Required_By_Date__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Completed_Date__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Machine__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Request__c$Estimated_Cost__c</field>
+  </columns>
+  <format>Matrix</format>
+  <groupingsDown>
+    
+    <field>Maintenance_Request__c$Status__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsDown>
+  <groupingsAcross>
+    <dateGranularity>Day</dateGranularity>
+    <field>Maintenance_Request__c$Request_Date__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsAcross>
+  <name>Maintenance Request Status and Aging</name>
+  <params>
+    <name>co</name>
+    <value>1</value>
+  </params>
+  <reportType>Maintenance_Requests__c</reportType>
+  <scope>organization</scope>
+  <showDetails>true</showDetails>
+  <showGrandTotal>true</showGrandTotal>
+  <showSubTotals>true</showSubTotals>
+</Report>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sensor_Reading__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Optional sensor reading that triggered or contributed to this alert.</description>
+    <label>Sensor Reading</label>
+    <referenceTo>Sensor_Reading__c</referenceTo>
+    <relationshipLabel>Maintenance Alerts</relationshipLabel>
+    <relationshipName>Maintenance_Alerts</relationshipName>
+    <type>Lookup</type>
+</CustomField>

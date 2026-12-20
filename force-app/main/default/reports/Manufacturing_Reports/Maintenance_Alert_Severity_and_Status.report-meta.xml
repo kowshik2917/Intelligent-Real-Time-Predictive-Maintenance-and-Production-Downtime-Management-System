@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+  <columns>
+    <field>Maintenance_Alert__c$Name</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Alert__c$Alert_ID__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Alert__c$Alert_Type__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Alert__c$Detected_Date__c</field>
+  </columns>
+  <columns>
+    <field>Maintenance_Alert__c$Machine__c</field>
+  </columns>
+  <format>Matrix</format>
+  <groupingsDown>
+    
+    <field>Maintenance_Alert__c$Severity__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsDown>
+  <groupingsAcross>
+    
+    <field>Maintenance_Alert__c$Alert_Status__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsAcross>
+  <name>Maintenance Alert Severity and Status</name>
+  <params>
+    <name>co</name>
+    <value>1</value>
+  </params>
+  <reportType>Maintenance_Alerts__c</reportType>
+  <scope>organization</scope>
+  <showDetails>true</showDetails>
+  <showGrandTotal>true</showGrandTotal>
+  <showSubTotals>true</showSubTotals>
+</Report>

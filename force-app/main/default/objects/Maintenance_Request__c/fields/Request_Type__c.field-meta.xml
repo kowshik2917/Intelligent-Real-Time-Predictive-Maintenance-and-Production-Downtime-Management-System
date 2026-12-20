@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Type__c</fullName>
+    <description>Category of maintenance work being requested.</description>
+    <label>Request Type</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Corrective Maintenance</fullName>
+                <default>false</default>
+                <label>Corrective Maintenance</label>
+            </value>
+            <value>
+                <fullName>Preventive Maintenance</fullName>
+                <default>false</default>
+                <label>Preventive Maintenance</label>
+            </value>
+            <value>
+                <fullName>Inspection</fullName>
+                <default>false</default>
+                <label>Inspection</label>
+            </value>
+            <value>
+                <fullName>Emergency Maintenance</fullName>
+                <default>false</default>
+                <label>Emergency Maintenance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

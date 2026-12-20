@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Invalid_WO_Status_Transition</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()), ISCHANGED(Status__c), NOT(OR(AND(ISPICKVAL(PRIORVALUE(Status__c), "Draft"), OR(ISPICKVAL(Status__c, "Scheduled"), ISPICKVAL(Status__c, "Cancelled"))), AND(ISPICKVAL(PRIORVALUE(Status__c), "Scheduled"), OR(ISPICKVAL(Status__c, "In Progress"), ISPICKVAL(Status__c, "On Hold"), ISPICKVAL(Status__c, "Cancelled"))), AND(ISPICKVAL(PRIORVALUE(Status__c), "In Progress"), OR(ISPICKVAL(Status__c, "On Hold"), ISPICKVAL(Status__c, "Completed"), ISPICKVAL(Status__c, "Cancelled"))), AND(ISPICKVAL(PRIORVALUE(Status__c), "On Hold"), OR(ISPICKVAL(Status__c, "Scheduled"), ISPICKVAL(Status__c, "In Progress"), ISPICKVAL(Status__c, "Cancelled"))))))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Use an allowed Work Order status transition. Completed and Cancelled Work Orders are terminal.</errorMessage>
+</ValidationRule>

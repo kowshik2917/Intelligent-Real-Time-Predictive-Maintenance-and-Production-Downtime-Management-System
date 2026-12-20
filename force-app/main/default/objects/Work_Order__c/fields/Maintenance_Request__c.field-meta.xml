@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maintenance_Request__c</fullName>
+    <description>Parent maintenance request from which this work order was created.</description>
+    <label>Maintenance Request</label>
+    <referenceTo>Maintenance_Request__c</referenceTo>
+    <relationshipLabel>Work Orders</relationshipLabel>
+    <relationshipName>Work_Orders</relationshipName>
+    <type>MasterDetail</type>
+</CustomField>

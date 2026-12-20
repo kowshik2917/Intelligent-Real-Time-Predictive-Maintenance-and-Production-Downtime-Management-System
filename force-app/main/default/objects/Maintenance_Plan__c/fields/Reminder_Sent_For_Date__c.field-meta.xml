@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reminder_Sent_For_Date__c</fullName>
+    <description>Next Maintenance Date for which the Preventive_Maintenance_7_Day_Reminder Flow last sent a reminder. Prevents duplicate reminders for the same Maintenance Plan and due date.</description>
+    <label>Reminder Sent For Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

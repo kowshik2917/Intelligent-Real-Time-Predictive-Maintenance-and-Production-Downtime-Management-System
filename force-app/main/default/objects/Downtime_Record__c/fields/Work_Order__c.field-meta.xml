@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Required work order associated with this downtime event.</description>
+    <label>Work Order</label>
+    <referenceTo>Work_Order__c</referenceTo>
+    <relationshipLabel>Downtime Records</relationshipLabel>
+    <relationshipName>Downtime_Records</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

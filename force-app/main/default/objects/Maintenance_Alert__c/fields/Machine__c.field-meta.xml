@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Machine__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Machine associated with this maintenance alert.</description>
+    <label>Machine</label>
+    <referenceTo>Machine__c</referenceTo>
+    <relationshipLabel>Maintenance Alerts</relationshipLabel>
+    <relationshipName>Maintenance_Alerts</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

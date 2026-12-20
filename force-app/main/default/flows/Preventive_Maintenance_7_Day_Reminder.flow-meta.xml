@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <actionCalls>
+        <name>Send_Reminder_Email</name>
+        <label>Send Reminder Email</label>
+        <locationX>640</locationX>
+        <locationY>280</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Mark_Reminder_Sent</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <stringValue>A preventive maintenance plan is due in 7 days.&#10;&#10;Plan: {!Loop_Due_Maintenance_Plans.Name}&#10;Plan Type: {!Loop_Due_Maintenance_Plans.Plan_Type__c}&#10;Frequency: {!Loop_Due_Maintenance_Plans.Frequency__c}&#10;Machine: {!Loop_Due_Maintenance_Plans.Machine__r.Machine_Code__c} - {!Loop_Due_Maintenance_Plans.Machine__r.Name}&#10;Due Date: {!Loop_Due_Maintenance_Plans.Next_Maintenance_Date__c}&#10;&#10;Open the Maintenance Plan record in Salesforce to review and schedule the work.</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Preventive Maintenance Reminder: {!Loop_Due_Maintenance_Plans.Name} due {!Loop_Due_Maintenance_Plans.Next_Maintenance_Date__c}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <stringValue>{!Reminder_Recipient_Email}</stringValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <description>Scheduled-triggered daily Flow. Finds active Maintenance Plans whose Next Maintenance Date is today plus 7 days and that have not already been reminded for that due date, then emails the configured reminder recipient and records the due date in Reminder Sent For Date to prevent duplicates.</description>
+    <decisions>
+        <name>Is_Reminder_Recipient_Configured</name>
+        <label>Is Reminder Recipient Configured?</label>
+        <locationX>260</locationX>
+        <locationY>280</locationY>
+        <defaultConnectorLabel>Not configured - no reminder sent</defaultConnectorLabel>
+        <rules>
+            <name>Recipient_Configured</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Reminder_Recipient_Email</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Due_Maintenance_Plans</targetReference>
+            </connector>
+            <label>Recipient configured</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Reminder_Target_Date</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 7</expression>
+    </formulas>
+    <interviewLabel>Preventive Maintenance 7 Day Reminder {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Preventive Maintenance 7 Day Reminder</label>
+    <loops>
+        <name>Loop_Due_Maintenance_Plans</name>
+        <label>Loop Due Maintenance Plans</label>
+        <locationX>420</locationX>
+        <locationY>280</locationY>
+        <collectionReference>Get_Due_Maintenance_Plans</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Send_Reminder_Email</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Due_Maintenance_Plans</name>
+        <label>Get Due Maintenance Plans</label>
+        <locationX>100</locationX>
+        <locationY>280</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Reminder_Recipient_Configured</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Next_Maintenance_Date__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Reminder_Target_Date</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Reminder_Sent_For_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Reminder_Sent_For_Date__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>Reminder_Target_Date</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Maintenance_Plan__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Mark_Reminder_Sent</name>
+        <label>Mark Reminder Sent</label>
+        <locationX>820</locationX>
+        <locationY>280</locationY>
+        <connector>
+            <targetReference>Loop_Due_Maintenance_Plans</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Due_Maintenance_Plans.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Reminder_Sent_For_Date__c</field>
+            <value>
+                <elementReference>Loop_Due_Maintenance_Plans.Next_Maintenance_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Maintenance_Plan__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Due_Maintenance_Plans</targetReference>
+        </connector>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <object>Maintenance_Plan__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-20</startDate>
+            <startTime>08:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Reminder_Recipient_Email</name>
+        <dataType>String</dataType>
+        <description>Email address that receives preventive maintenance reminders. Leave blank to disable sending until the responsible recipient is confirmed by the business.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

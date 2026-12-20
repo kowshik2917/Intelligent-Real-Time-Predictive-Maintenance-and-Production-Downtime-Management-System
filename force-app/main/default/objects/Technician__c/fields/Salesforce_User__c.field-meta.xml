@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Salesforce_User__c</fullName>
+    <description>Optional Salesforce user account associated with this technician.</description>
+    <label>Salesforce User</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Technicians</relationshipLabel>
+    <relationshipName>Technicians</relationshipName>
+    <type>Lookup</type>
+</CustomField>

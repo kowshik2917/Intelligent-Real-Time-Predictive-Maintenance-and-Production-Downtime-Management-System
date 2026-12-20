@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+  <columns>
+    <field>Downtime_Record__c$Name</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$Downtime_ID__c</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$Downtime_Reason__c</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$Start_Time__c</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$End_Time__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>Downtime_Record__c$Downtime_Duration_Hours__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>Downtime_Record__c$Production_Loss__c</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$Affected_Units__c</field>
+  </columns>
+  <columns>
+    <field>Downtime_Record__c$Work_Order__c</field>
+  </columns>
+  <format>Matrix</format>
+  <groupingsDown>
+    
+    <field>Downtime_Record__c$Downtime_Type__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsDown>
+  <groupingsAcross>
+    
+    <field>Downtime_Record__c$Status__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsAcross>
+  <name>Downtime Duration and Production Loss</name>
+  <params>
+    <name>co</name>
+    <value>1</value>
+  </params>
+  <reportType>Downtime_Records__c</reportType>
+  <scope>organization</scope>
+  <showDetails>true</showDetails>
+  <showGrandTotal>true</showGrandTotal>
+  <showSubTotals>true</showSubTotals>
+</Report>

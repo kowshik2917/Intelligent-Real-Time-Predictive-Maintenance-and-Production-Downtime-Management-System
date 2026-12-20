@@ -1,0 +1,40 @@
+<template>
+    <section class="overview-shell">
+        <div class="section-heading">
+            <div><span class="section-kicker">OPERATIONS SNAPSHOT</span><h2>Overview</h2><p>Live totals from the manufacturing records available to you.</p></div>
+            <button class="soft-refresh" onclick={handleRefresh} disabled={loading}><lightning-icon icon-name="utility:refresh" size="x-small" alternative-text=""></lightning-icon> Refresh overview</button>
+        </div>
+        <template if:true={loading}><lightning-spinner alternative-text="Loading dashboard" size="medium"></lightning-spinner></template>
+        <template if:true={errorMessage}><div class="error-state" role="alert"><lightning-icon icon-name="utility:error" size="small" alternative-text="Error"></lightning-icon><span>{errorMessage}</span></div></template>
+        <template if:true={summary}>
+            <div class="metric-grid">
+                <article class="metric-card tone-violet"><div class="metric-top"><span>Total Machines</span><span class="icon-orb"><lightning-icon icon-name="standard:asset_object" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.machineCount}></lightning-formatted-number></strong><small>Registered production assets</small></article>
+                <article class="metric-card tone-emerald"><div class="metric-top"><span>Operational</span><span class="icon-orb"><lightning-icon icon-name="utility:success" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.runningMachineCount}></lightning-formatted-number></strong><small>Ready for production</small></article>
+                <article class="metric-card tone-orange"><div class="metric-top"><span>Under Maintenance</span><span class="icon-orb"><lightning-icon icon-name="utility:settings" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.maintenanceMachineCount}></lightning-formatted-number></strong><small>Currently being serviced</small></article>
+                <article class="metric-card tone-coral"><div class="metric-top"><span>Active Alerts</span><span class="icon-orb"><lightning-icon icon-name="utility:warning" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.activeAlertCount}></lightning-formatted-number></strong><small>Open conditions to review</small></article>
+                <article class="metric-card tone-turquoise"><div class="metric-top"><span>Open Requests</span><span class="icon-orb"><lightning-icon icon-name="standard:case" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.openRequestCount}></lightning-formatted-number></strong><small>Awaiting maintenance action</small></article>
+                <article class="metric-card tone-purple"><div class="metric-top"><span>Open Work Orders</span><span class="icon-orb"><lightning-icon icon-name="standard:work_order" size="small" alternative-text=""></lightning-icon></span></div><strong><lightning-formatted-number value={summary.openWorkOrderCount}></lightning-formatted-number></strong><small>Planned or in progress</small></article>
+                <article class="metric-card tone-downtime"><div class="metric-top"><span>Total Downtime</span><span class="icon-orb"><lightning-icon icon-name="utility:clock" size="small" alternative-text=""></lightning-icon></span></div><strong><template if:true={hasDowntimeHours}><lightning-formatted-number value={summary.totalDowntimeHours} maximum-fraction-digits="2"></lightning-formatted-number></template><template if:false={hasDowntimeHours}>0</template><em> hrs</em></strong><small>{summary.ongoingDowntimeCount} ongoing downtime records</small></article>
+            </div>
+            <div class="insight-grid">
+                <article class="insight-card status-insight">
+                    <div class="insight-heading"><div><span class="section-kicker">FLEET HEALTH</span><h3>Machine status mix</h3></div><div class="fleet-total"><strong>{summary.machineCount}</strong><span>machines</span></div></div>
+                    <div class="status-track" role="img" aria-label={statusSummary}><span class="status-segment segment-operational" style={operationalWidth}></span><span class="status-segment segment-maintenance" style={maintenanceWidth}></span><span class="status-segment segment-other" style={otherWidth}></span></div>
+                    <div class="status-legend">
+                        <div><i class="legend-dot dot-operational"></i><span>Operational</span><strong>{summary.runningMachineCount}</strong></div>
+                        <div><i class="legend-dot dot-maintenance"></i><span>Under maintenance</span><strong>{summary.maintenanceMachineCount}</strong></div>
+                        <div><i class="legend-dot dot-other"></i><span>Other status</span><strong>{otherMachineCount}</strong></div>
+                    </div>
+                    <div class="attention-note"><span class="attention-mark"><lightning-icon icon-name="utility:warning" size="x-small" alternative-text=""></lightning-icon></span><span><strong>{summary.activeAlertCount} active alerts</strong> are included in the current operations snapshot.</span></div>
+                </article>
+                <article class="insight-card activity-insight">
+                    <div class="insight-heading"><div><span class="section-kicker">WORKSTREAM</span><h3>Recent maintenance activity</h3></div><span class="activity-spark"><lightning-icon icon-name="utility:activity" size="small" alternative-text="Activity"></lightning-icon></span></div>
+                    <template if:true={hasActivity}>
+                        <ul class="activity-list"><template for:each={summary.recentActivity} for:item="item"><li key={item.id} class="activity-row"><span class="activity-node"><lightning-icon icon-name="utility:wrench" size="xx-small" alternative-text=""></lightning-icon></span><div class="activity-copy"><strong>{item.name}</strong><span>{item.workType} · {item.machineName}</span></div><div class="activity-meta"><span class="mini-status">{item.status}</span><lightning-formatted-date-time value={item.modifiedAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></div></li></template></ul>
+                    </template>
+                    <template if:false={hasActivity}><div class="empty-state"><span class="empty-orb"><lightning-icon icon-name="utility:trail" size="small" alternative-text=""></lightning-icon></span><strong>No activity yet</strong><span>Work Order updates will appear here.</span></div></template>
+                </article>
+            </div>
+        </template>
+    </section>
+</template>

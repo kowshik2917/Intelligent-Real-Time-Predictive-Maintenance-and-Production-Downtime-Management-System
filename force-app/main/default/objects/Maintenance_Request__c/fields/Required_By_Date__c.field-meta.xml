@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_By_Date__c</fullName>
+    <description>Date by which the requested maintenance should be completed.</description>
+    <label>Required By Date</label>
+    <type>Date</type>
+</CustomField>

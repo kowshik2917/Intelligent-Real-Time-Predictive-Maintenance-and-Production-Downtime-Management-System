@@ -1,0 +1,38 @@
+<template>
+    <main class="command-center">
+        <header class="aurora-hero">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+            <div class="hero-copy">
+                <div class="hero-eyebrow"><span class="live-pulse"></span> INTELLIGENT INDUSTRIAL OPERATIONS</div>
+                <h1>Predictive Maintenance <span>Command Center</span></h1>
+                <p>Clarity across every machine, alert, and maintenance action.</p>
+            </div>
+            <div class="hero-tools">
+                <div class="monitoring-pill"><span class="live-pulse"></span> Live monitoring</div>
+                <div class="refresh-meta"><span>LAST REFRESHED</span><strong>{lastRefreshed}</strong></div>
+                <button class="hero-refresh" onclick={refreshAll} disabled={refreshing}>
+                    <lightning-icon icon-name="utility:refresh" size="x-small" alternative-text=""></lightning-icon>
+                    <span>{refreshLabel}</span>
+                </button>
+            </div>
+        </header>
+        <div class="console-content">
+            <lightning-tabset variant="scoped">
+            <lightning-tab label="Overview" value="overview">
+                <c-predictive-maintenance-dashboard onsectionloaded={handleSectionLoaded}>
+                </c-predictive-maintenance-dashboard>
+            </lightning-tab>
+            <lightning-tab label="Machines" value="machines">
+                <c-machine-monitoring onsectionloaded={handleSectionLoaded}></c-machine-monitoring>
+            </lightning-tab>
+            <lightning-tab label="Alerts" value="alerts">
+                <c-maintenance-alert-management onsectionloaded={handleSectionLoaded}></c-maintenance-alert-management>
+            </lightning-tab>
+            <lightning-tab label="Work Orders" value="work-orders">
+                <c-work-order-management onsectionloaded={handleSectionLoaded}></c-work-order-management>
+            </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </main>
+</template>

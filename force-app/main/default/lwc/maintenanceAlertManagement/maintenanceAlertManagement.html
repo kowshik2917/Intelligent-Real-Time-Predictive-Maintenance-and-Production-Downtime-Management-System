@@ -1,0 +1,25 @@
+<template>
+    <section class="section-shell">
+        <div class="section-heading"><div><span class="section-kicker">SIGNAL REVIEW</span><h2>Maintenance alerts</h2><p>Severity, status, affected Machine, and any linked Maintenance Request.</p></div><button class="soft-refresh" onclick={handleRefresh} disabled={loading}><lightning-icon icon-name="utility:refresh" size="x-small" alternative-text=""></lightning-icon> Refresh alerts</button></div>
+        <div class="alert-guide"><span class="guide-icon"><lightning-icon icon-name="utility:warning" size="small" alternative-text=""></lightning-icon></span><div><strong>Prioritize by severity</strong><span>Critical and High alerts are emphasized for quick review.</span></div><span class="guide-count">{rowCount} visible</span></div>
+        <template if:true={loading}><lightning-spinner alternative-text="Loading alerts" size="medium"></lightning-spinner></template>
+        <template if:true={errorMessage}><div class="error-state" role="alert"><lightning-icon icon-name="utility:error" size="small" alternative-text="Error"></lightning-icon><span>{errorMessage}</span></div></template>
+        <template if:true={hasRows}>
+            <div class="alert-list">
+                <template for:each={rows} for:item="alert">
+                    <article class={alert.cardClass} key={alert.id}>
+                        <div class="alert-accent"></div>
+                        <div class="alert-card-main">
+                            <div class="alert-card-head"><span class={alert.severityClass}><lightning-icon icon-name="utility:warning" size="xx-small" alternative-text=""></lightning-icon>{alert.severity}</span><span class={alert.statusClass}>{alert.status}</span><span class="alert-age"><lightning-icon icon-name="utility:clock" size="xx-small" alternative-text=""></lightning-icon><lightning-formatted-number value={alert.ageHours} maximum-fraction-digits="1"></lightning-formatted-number> hrs</span></div>
+                            <div class="alert-title-line"><a href={alert.recordUrl} target="_blank">{alert.name}</a><span class="alert-id">{alert.alertId}</span></div>
+                            <h3>{alert.alertType}</h3>
+                            <p class="alert-description">{alert.description}</p>
+                            <div class="alert-card-footer"><span class="machine-reference"><lightning-icon icon-name="standard:asset_object" size="xx-small" alternative-text="Machine"></lightning-icon>{alert.machineName}</span><span class="detected-time">Detected <lightning-formatted-date-time value={alert.detectedDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></span><template if:true={alert.requestName}><a class="request-chip" href={alert.requestUrl} target="_blank"><lightning-icon icon-name="standard:case" size="xx-small" alternative-text="Request"></lightning-icon>{alert.requestName}<span>{alert.requestStatus}</span></a></template><template if:false={alert.requestName}><span class="no-request">No linked request</span></template></div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+        <template if:false={hasRows}><template if:false={loading}><template if:false={errorMessage}><div class="empty-state"><span class="empty-orb"><lightning-icon icon-name="utility:success" size="small" alternative-text=""></lightning-icon></span><strong>No alerts to show</strong><span>New Maintenance Alerts will appear here.</span></div></template></template></template>
+    </section>
+</template>

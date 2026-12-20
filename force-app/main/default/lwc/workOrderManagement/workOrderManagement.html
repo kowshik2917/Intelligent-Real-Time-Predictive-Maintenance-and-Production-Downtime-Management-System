@@ -1,0 +1,28 @@
+<template>
+    <section class="section-shell">
+        <div class="section-heading"><div><span class="section-kicker">EXECUTION BOARD</span><h2>Work Orders</h2><p>Assignments, schedules, and completion details across your accessible work.</p></div><button class="soft-refresh" onclick={handleRefresh} disabled={loading}><lightning-icon icon-name="utility:refresh" size="x-small" alternative-text=""></lightning-icon> Refresh work</button></div>
+        <div class="work-summary"><span class="summary-glyph"><lightning-icon icon-name="standard:work_order" size="small" alternative-text=""></lightning-icon></span><div><strong>{rowCount} recent Work Orders</strong><span>Sorted by most recently changed</span></div><span class="read-only-tag">LIVE RECORDS</span></div>
+        <template if:true={loading}><lightning-spinner alternative-text="Loading work orders" size="medium"></lightning-spinner></template>
+        <template if:true={errorMessage}><div class="error-state" role="alert"><lightning-icon icon-name="utility:error" size="small" alternative-text="Error"></lightning-icon><span>{errorMessage}</span></div></template>
+        <template if:true={hasRows}>
+            <div class="table-scroll">
+                <table class="work-table">
+                    <thead><tr><th scope="col">Work Order</th><th scope="col">Assignment</th><th scope="col">Status</th><th scope="col">Schedule</th><th scope="col">Actual work</th><th scope="col">Completion</th></tr></thead>
+                    <tbody>
+                        <template for:each={rows} for:item="workOrder">
+                            <tr key={workOrder.id}>
+                                <td><a class="work-link" href={workOrder.recordUrl} target="_blank">{workOrder.name}</a><span class="subtle-id">{workOrder.workOrderId}</span><span class="work-type">{workOrder.workType}</span></td>
+                                <td><strong class="assignment-machine">{workOrder.machineName}</strong><span class="assignment-tech"><lightning-icon icon-name="standard:avatar" size="xx-small" alternative-text="Technician"></lightning-icon>{workOrder.technicianName}</span></td>
+                                <td><span class={workOrder.statusClass}>{workOrder.status}</span><span class={workOrder.priorityClass}>{workOrder.priority} priority</span></td>
+                                <td><span class="date-label">START</span><strong><template if:true={workOrder.scheduledStart}><lightning-formatted-date-time value={workOrder.scheduledStart} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></template><template if:false={workOrder.scheduledStart}>Not scheduled</template></strong><span class="date-label date-end">END</span><strong><template if:true={workOrder.scheduledEnd}><lightning-formatted-date-time value={workOrder.scheduledEnd} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></template><template if:false={workOrder.scheduledEnd}>—</template></strong></td>
+                                <td><span class="date-label">STARTED</span><strong><template if:true={workOrder.actualStart}><lightning-formatted-date-time value={workOrder.actualStart} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></template><template if:false={workOrder.actualStart}>—</template></strong><span class="work-note">{workOrder.workPerformed}</span></td>
+                                <td><template if:true={workOrder.actualEnd}><span class="date-label">FINISHED</span><strong><lightning-formatted-date-time value={workOrder.actualEnd} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></strong></template><template if:false={workOrder.actualEnd}><span class="pending-completion">In progress</span></template><span class="work-note">{workOrder.completionNotes}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <template if:false={hasRows}><template if:false={loading}><template if:false={errorMessage}><div class="empty-state"><span class="empty-orb"><lightning-icon icon-name="standard:work_order" size="small" alternative-text=""></lightning-icon></span><strong>No Work Orders found</strong><span>Work assigned to your accessible records will appear here.</span></div></template></template></template>
+    </section>
+</template>

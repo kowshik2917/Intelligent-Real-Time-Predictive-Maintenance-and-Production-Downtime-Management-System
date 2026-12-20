@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Production_Line__c</members>
+        <members>Machine__c</members>
+        <members>Sensor_Reading__c</members>
+        <members>Maintenance_Alert__c</members>
+        <members>Technician__c</members>
+        <members>Maintenance_Plan__c</members>
+        <members>Downtime_Record__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Maintenance_Manager_Access</members>
+        <members>Maintenance_Technician_Access</members>
+        <members>Production_Manager_Access</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>

@@ -1,0 +1,15 @@
+{
+  "readings": [
+    {
+      "readingId": "EXT-SRD-10001",
+      "machineCode": "MACH-001",
+      "sensorType": "Temperature",
+      "sensorValue": 91.5,
+      "unit": "Celsius",
+      "minimumThreshold": 20.0,
+      "maximumThreshold": 85.0,
+      "readingTimestamp": "2026-12-18T10:30:00.000Z",
+      "dataSource": "API"
+    }
+  ]
+}

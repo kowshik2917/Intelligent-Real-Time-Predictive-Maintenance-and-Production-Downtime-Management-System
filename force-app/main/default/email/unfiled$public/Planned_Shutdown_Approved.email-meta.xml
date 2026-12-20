@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Requester notification sent after a Planned Shutdown Approval is approved.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Planned Shutdown Approved</name>
+    <style>none</style>
+    <subject>Planned Shutdown Approved: {!Downtime_Record__c.Name}</subject>
+    <type>text</type>
+</EmailTemplate>

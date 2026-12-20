@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Technician__c.Salesforce_User__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Machine__c.Technician_Assignment__c</members>
+        <members>Production_Line__c.Technician_Assignment__c</members>
+        <members>Sensor_Reading__c.Technician_Assignment__c</members>
+        <members>Maintenance_Alert__c.Technician_Assignment__c</members>
+        <members>Maintenance_Request__c.Technician_Assignment__c</members>
+        <members>Technician__c.Technician_Assignment__c</members>
+        <members>Maintenance_Plan__c.Technician_Assignment__c</members>
+        <members>Downtime_Record__c.Technician_Assignment__c</members>
+        <name>SharingReason</name>
+    </types>
+    <types>
+        <members>TechnicianAssignmentSharingService</members>
+        <members>TechnicianAssignmentSharingServiceTest</members>
+        <members>ManufacturingRecordSharingTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>WorkOrderTechnicianSharing</members>
+        <members>TechnicianAssignmentUser</members>
+        <members>DowntimeAssignmentSharing</members>
+        <members>MaintenanceRequestAssignmentSharing</members>
+        <members>MaintenanceAlertAssignmentSharing</members>
+        <members>MaintenancePlanAssignmentSharing</members>
+        <members>MachineAssignmentSharing</members>
+        <name>ApexTrigger</name>
+    </types>
+    <version>68.0</version>
+</Package>
+
+
+
