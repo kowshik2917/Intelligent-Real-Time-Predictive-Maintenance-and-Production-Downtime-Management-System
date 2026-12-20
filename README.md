@@ -8,7 +8,7 @@ A Salesforce DX manufacturing maintenance project for tracking production lines,
 
 The project centralizes manufacturing asset and maintenance records in Salesforce. It uses threshold formulas to flag out-of-range Sensor Readings, automation for selected alert and Work Order processes, an authenticated Apex REST ingestion endpoint, role-specific access controls, Lightning Web Components, and manufacturing reports/dashboard metadata.
 
-Ã¢â‚¬Å“PredictiveÃ¢â‚¬Â describes the project objective. The verified implementation uses configured thresholds; no machine-learning prediction model, live IoT broker or MQTT connection is claimed here.
+The project name includes "Predictive Maintenance", but the verified implementation uses configured thresholds; no machine-learning prediction model, live IoT broker or MQTT connection is claimed here.
 
 ## Problem statement summary
 
@@ -40,14 +40,14 @@ Unexpected failures, unplanned downtime, delayed maintenance response, fragmente
 
 | Epic | Purpose | Recorded state |
 |---|---|---|
-| A Ã¢â‚¬â€ Data Modelling | Define nine objects, fields, formulas and relationships. | Metadata, ERD and data dictionary present. |
-| B Ã¢â‚¬â€ Data Management | Prepare and load valid operational data. | CSVs present; five Production Lines, Machines and Sensor Readings are recorded as imported. Other CSVs are not assumed imported. |
-| C Ã¢â‚¬â€ Security | Configure CRUD/FLS, sharing and assignment-based technician access. | Permission Sets and sharing source exist; see Epic C for OWD and live assignment verification gaps. |
-| D Ã¢â‚¬â€ Automation | Automate alerts, work-order status, validations, approvals and reminders. | Several flows/rules/processes have recorded implementation and tests; reminder recipient/runtime status needs reconciliation. |
-| E Ã¢â‚¬â€ Apex | Add the sensor REST service, sharing service and console controller. | Apex source and tests present; use deployment/test evidence because some Epic E docs contain older status statements. |
-| F Ã¢â‚¬â€ Testing | Verify Apex and automation and report coverage. | Latest recorded report: 30 executions passed, 0 failed; 75% org-wide Apex coverage. Evidence and post-change verification remain limited. |
-| G Ã¢â‚¬â€ LWC UI | Provide the operational console and focused maintenance views. | Four bundles and controller source present; runtime UI and app-page evidence remain pending in project docs. |
-| H Ã¢â‚¬â€ Reports | Provide operational reports and a dashboard. | Seven reports and dashboard definitions present; local validation history contains stale/contradictory states, so verify in the org. |
+| Epic A - Data Modelling and Relational Database Design | Define nine objects, fields, formulas and relationships. | Metadata, ERD and data dictionary present. |
+| Epic B - Data Import and Configuration | Prepare and load valid operational data. | CSVs present; five Production Lines, Machines and Sensor Readings are recorded as imported. Other CSVs are not assumed imported. |
+| Epic C - Security and Access Management | Configure CRUD/FLS, sharing and assignment-based technician access. | Permission Sets and sharing source exist; see Epic C for OWD and live assignment verification gaps. |
+| Epic D - Salesforce Automation and Business Processes | Automate alerts, work-order status, validations, approvals and reminders. | Several flows/rules/processes have recorded implementation and tests; reminder recipient/runtime status needs reconciliation. |
+| Epic E - Apex Development and Integration | Add the sensor REST service, sharing service and console controller. | Apex source and tests present; use deployment/test evidence because some Epic E docs contain older status statements. |
+| Epic F - Apex Testing and Code Quality | Verify Apex and automation and report coverage. | Latest recorded report: 30 executions passed, 0 failed; 75% org-wide Apex coverage. Evidence and post-change verification remain limited. |
+| Epic G - Lightning Web Component Development | Provide the operational console and focused maintenance views. | Four bundles and controller source present; runtime UI and app-page evidence remain pending in project docs. |
+| Epic H - Reports and Dashboards | Provide operational reports and a dashboard. | Seven reports and dashboard definitions present; local validation history contains stale/contradictory states, so verify in the org. |
 
 The state column summarizes local project documentation and recorded activity, not a fresh org-wide audit.
 
@@ -65,23 +65,33 @@ The state column summarizes local project documentation and recorded activity, n
 
 ```text
 PredictiveMaintenance/
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ config/                         Salesforce project configuration
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ data/import/                    Metadata-aligned CSV templates
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ force-app/main/default/         Salesforce DX source metadata
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ applications/               Application metadata (if present)
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ classes/                    Apex classes and tests
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dashboards/                 Dashboard definitions
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ flows/                      Flow definitions
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ lwc/                        Lightning Web Components
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ objects/                    Custom objects, fields and rules
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ permissionsets/             Permission Sets
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ reports/                    Report definitions
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ triggers/                   Apex triggers
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ manifest/                       Scoped deployment manifests
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ Project_Documentation/          Epic and implementation documentation
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ scripts/                        Project scripts
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ sfdx-project.json               Salesforce DX project configuration
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ README.md
+|-- config/                         Salesforce project configuration
+|-- data/import/                    Metadata-aligned CSV templates
+|-- force-app/main/default/         Salesforce DX source metadata
+|   |-- applications/               Application metadata (if present)
+|   |-- classes/                    Apex classes and tests
+|   |-- dashboards/                 Dashboard definitions
+|   |-- flows/                      Flow definitions
+|   |-- lwc/                        Lightning Web Components
+|   |-- objects/                    Custom objects, fields and rules
+|   |-- permissionsets/             Permission Sets
+|   |-- reports/                    Report definitions
+|   `-- triggers/                   Apex triggers
+|-- manifest/                       Scoped deployment manifests
+|-- Project_Documentation/          Epic and implementation documentation
+|   |-- Epic_A_Data_Modelling/
+|   |-- Epic_B_App_Data_Management/
+|   |-- Epic_C_Security/
+|   |-- Epic_D_Automation/
+|   |-- Epic_E_Apex/
+|   |-- Epic_F_Testing/
+|   |-- Epic_G_LWC_UI/
+|   |-- Epic_H_Reports_Dashboards/
+|   `-- Problem_Statement/
+|-- scripts/                        Project scripts
+|-- package.json                    Local project scripts and dependencies
+|-- sfdx-project.json               Salesforce DX project configuration
+`-- README.md
 ```
 
 Local authentication folders, browser profiles/binaries, temporary directories, logs, backups and generated results are excluded by `.gitignore`.

@@ -16,7 +16,7 @@ This project uses Salesforce to organize manufacturing assets and maintenance wo
 
 The local Salesforce DX project contains nine custom objects, Apex services, record-triggered and scheduled Flow metadata, validation rules, approval-process metadata, Permission Sets, sharing components, four Lightning Web Components, seven report definitions and a manufacturing dashboard definition. The dashboard console presents record-backed machine, alert, request, work-order and downtime information. A Salesforce Apex REST endpoint accepts sensor-reading payloads and resolves machines by their unique Machine Code.
 
-The project name includes ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œPredictive Maintenance,ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â but the verified sensor-status calculation is threshold based. The reviewed source does not establish a machine-learning model, predictive scoring service or a live IoT device connection. Sensor readings can be supplied through the REST endpoint or entered through Salesforce, and abnormal readings are identified by comparing values with configured thresholds.
+The project name includes "Predictive Maintenance", but the verified sensor-status calculation is threshold based. The reviewed source does not establish a machine-learning model, predictive scoring service or a live IoT device connection. Sensor readings can be supplied through the REST endpoint or entered through Salesforce, and abnormal readings are identified by comparing values with configured thresholds.
 
 ## 3. Problem Statement
 
@@ -85,49 +85,49 @@ Salesforce records, formulas, Flows, validation rules, approvals, Permission Set
 
 Status labels below summarize the local documentation and recorded project history. They are not a substitute for current live-org verification. Acceptance criteria describe the intended behavior; they do not assert that every criterion has passed a test.
 
-### Epic A ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Data Modelling and Relational Database Design
+### Epic A - Data Modelling and Relational Database Design
 
 **Purpose:** Define the nine manufacturing objects, their fields, formulas, lookup and master-detail relationships, validation rules and identifiers. Work Order to Maintenance Request is Master-Detail; Work Order also has a required Machine lookup and optional Technician lookup.
 
 **Recorded status:** Object and field source plus ERD and data dictionary are present. Relationship semantics and cascade deletion are documented.
 
-### Epic B ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Data Import and Configuration
+### Epic B - Data Import and Configuration
 
 **Purpose:** Prepare and load valid manufacturing records using metadata-derived CSV headers, picklist values and actual Salesforce lookup IDs.
 
 **Recorded status:** CSV files exist. Five Production Lines, five Machines, five Sensor Readings and five Maintenance Alerts are recorded as successfully imported; later data sets should not be described as imported without separate evidence.
 
-### Epic C ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Security and Access Management
+### Epic C - Security and Access Management
 
 **Purpose:** Use least-privilege Permission Sets, private record sharing, hierarchy access and technician-assignment sharing for the three manufacturing roles.
 
 **Recorded status:** Permission Set and sharing source and prior org verification are documented. Epic C records unresolved or later-investigated OWD and Technician-to-User mapping/access questions. Review its latest audit before declaring the record-access model complete.
 
-### Epic D ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Salesforce Automation and Business Processes
+### Epic D - Salesforce Automation and Business Processes
 
 **Purpose:** Automate qualifying alert-to-request creation, machine status changes from Work Order activity, work-order completion requirements, date/status validation and approvals. Preventive reminders are also in scope.
 
 **Recorded status:** Several Flows, validation rules and approvals have implementation and test evidence. The reminder Flow and recipient/deduplication checks are documented separately; deployment and runtime status must be confirmed from current evidence.
 
-### Epic E ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Apex Development and Integration
+### Epic E - Apex Development and Integration
 
 **Purpose:** Add Apex where a reusable service or REST boundary is justified, while avoiding duplication of declarative automation.
 
 **Recorded status:** Sensor Reading REST and service classes and tests are present; Technician assignment sharing and a read-only console controller are also in the project. Epic E documents include validation and deployment history, but one report has older statements that conflict with later recorded deployments. Use the deployment/test artifacts for the claim being made.
 
-### Epic F ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Apex Testing and Code Quality
+### Epic F - Apex Testing and Code Quality
 
 **Purpose:** Test Apex and supported automation behavior, track code coverage and retain truthful evidence of untested paths.
 
 **Recorded status:** The final report records a 30-execution passing Apex run and 75% org-wide coverage. It also records outstanding screenshot, post-change verification and other evidence limitations.
 
-### Epic G ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Lightning Web Component Development
+### Epic G - Lightning Web Component Development
 
 **Purpose:** Present machine monitoring, alerts, work orders and operational summaries through reusable, responsive Lightning components.
 
 **Recorded status:** Component source and controller are present, with a Salesforce check-only validation recorded. Runtime UI verification, app-page activation and screenshot evidence remain subject to the Epic G report and current org state.
 
-### Epic H ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Reports and Dashboards
+### Epic H - Reports and Dashboards
 
 **Purpose:** Report on machine status, alert severity/status, request aging, work-order status/scheduling, downtime, preventive plans and technician workload.
 
@@ -135,9 +135,9 @@ Status labels below summarize the local documentation and recorded project histo
 
 ## 7. User Stories and Acceptance Criteria
 
-The criteria in this section are business acceptance targets. A story marked ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œimplementedÃƒÂ¢Ã¢â€šÂ¬Ã‚Â has corresponding source or recorded implementation; unverified runtime behavior is called out in the epic documentation.
+The criteria in this section are business acceptance targets. A story marked "implemented" has corresponding source or recorded implementation; unverified runtime behavior is called out in the epic documentation.
 
-### Epic A ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Data Modelling
+### Epic A - Data Modelling and Relational Database Design
 
 **A1. Machine and production-line inventory**
 As a Manufacturing Operations user, I want each machine linked to its production line and identified by a unique machine code, so that asset records can be found and grouped consistently.
@@ -154,7 +154,7 @@ Acceptance criteria:
 - A Work Order requires a Maintenance Request and Machine; it may be unassigned to a Technician initially.
 - A Downtime Record requires a Work Order, and its duration is calculated from its start/end values.
 
-### Epic B ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Data Import
+### Epic B - Data Import and Configuration
 
 **B1. Controlled operational imports**
 As a data steward, I want CSV headers and picklist values to match Salesforce metadata, so that imports do not create invalid records.
@@ -170,7 +170,7 @@ Acceptance criteria:
 - Lookup targets are confirmed from metadata.
 - Parent IDs are obtained from Salesforce; no IDs are invented.
 
-### Epic C ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Security
+### Epic C - Security and Access Management
 
 **C1. Manager operational access**
 As a Maintenance Manager, I want access to maintenance records needed to coordinate work, so that high-priority issues can be handled across the operation.
@@ -180,7 +180,7 @@ Acceptance criteria:
 - Record sharing and OWD provide the required row access without View All or Modify All.
 
 **C2. Technician assignment access**
-As a Maintenance Technician, I want to access work assigned to my Technician record, so that I can update my work without seeing another technicianÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s unrelated work.
+As a Maintenance Technician, I want to access work assigned to my Technician record, so that I can update my work without seeing another technician's unrelated work.
 
 Acceptance criteria:
 - The Technician record is mapped to the actual Salesforce User.
@@ -193,7 +193,7 @@ Acceptance criteria:
 - Production permissions provide the agreed CRUD/FLS and row access.
 - Technician administration is not exposed unless a specifically approved requirement needs it.
 
-### Epic D ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Automation
+### Epic D - Salesforce Automation and Business Processes
 
 **D1. Alert follow-up**
 As a Maintenance Manager, I want a newly created High or Critical alert to create one related Maintenance Request, so that significant conditions enter the maintenance workflow.
@@ -218,7 +218,7 @@ Acceptance criteria:
 - A reminder is sent only for an eligible due plan and only once per plan/due date.
 - Any missing recipient or deduplication configuration is resolved before the reminder is treated as operational.
 
-### Epic E ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Apex and Integration
+### Epic E - Apex Development and Integration
 
 **E1. Sensor Reading API**
 As an authorized integration client, I want to submit a batch of sensor readings using machine codes, so that readings can be stored without embedding Salesforce record IDs in the payload.
@@ -235,7 +235,7 @@ Acceptance criteria:
 - Queries respect sharing and user-mode CRUD/FLS.
 - Empty, loading and error states are visible, and no sample KPI values are substituted for missing data.
 
-### Epic F ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Testing and Code Quality
+### Epic F - Apex Testing and Code Quality
 
 **F1. Regression coverage**
 As a project maintainer, I want meaningful positive, negative and bulk tests for project Apex, so that changes can be reviewed with evidence.
@@ -251,13 +251,13 @@ Acceptance criteria:
 - A valid example succeeds and an invalid example is rejected for each tested rule.
 - Screenshots and runtime results are genuine; unexecuted cases are marked pending.
 
-### Epic G ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Lightning UI
+### Epic G - Lightning Web Component Development
 
 **G1. Operational overview**
 As a Maintenance Manager, I want a dashboard of machines, alerts, requests, work orders and downtime, so that I can identify current workload and operational conditions.
 
 Acceptance criteria:
-- Counts and lists come from Salesforce records and respect the viewerÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s access.
+- Counts and lists come from Salesforce records and respect the viewer's access.
 - The console provides loading, empty and error states and can refresh the data.
 
 **G2. Record work views**
@@ -267,14 +267,14 @@ Acceptance criteria:
 - Machine, alert and work-order components display only fields present in the project metadata.
 - Links and status indicators use existing Salesforce records and values.
 
-### Epic H ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Reports and Dashboards
+### Epic H - Reports and Dashboards
 
 **H1. Maintenance reporting**
 As a Maintenance Manager, I want reports on alert status, request aging, work scheduling, downtime and plans due, so that I can identify unresolved work and production impact.
 
 Acceptance criteria:
 - Each report uses an available Salesforce report type and fields that exist in its layout.
-- Groupings, filters and formulas preserve the reportÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s stated purpose.
+- Groupings, filters and formulas preserve the report's stated purpose.
 
 **H2. Shared operational dashboard**
 As a Production Manager, I want a dashboard that summarizes manufacturing data, so that I can review production and maintenance conditions in one place.
